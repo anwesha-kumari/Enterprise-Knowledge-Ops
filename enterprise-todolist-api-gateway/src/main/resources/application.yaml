@@ -1,0 +1,24 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: enterprise-todolist-api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: todo-service
+          uri: lb://ENTERPRISE-TODOLIST-SERVICE
+          predicates:
+            - Path=/todolist/**
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
